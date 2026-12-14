@@ -6,14 +6,14 @@ performance, discount vs profit, and geographic performance.
 
 ## Stack
 SQLite + Python (pandas) for loading. Queries are plain ANSI-style SQL
-(CTEs, window-free aggregations) - portable to PostgreSQL/MySQL.
+
 
 ## Quick start
 ```bash
-python load_data.py          # rebuilds supermart.db from the CSV
-sqlite3 supermart.db < queries.sql
+python queries.py         
+sqlite3 orders.db < queries.sql
 ```
-Or open `supermart.db` in DB Browser for SQLite and run queries one by one.
+Or open `orders.db` in DB Browser for SQLite and run queries one by one.
 
 ## Schema
 `orders(order_id, customer_name, category, sub_category, city, order_date,
@@ -41,8 +41,7 @@ region, sales, discount, profit, state, profit_margin)`
 ## Files
 | File | Purpose |
 |---|---|
-| `data/supermart_grocery_sales.csv` | Source data |
-| `load_data.py` | Reproducible CSV -> SQLite loader with date cleaning |
+| `Supermart Grocery Sales - Retail Analytics Dataset.csv` | Source data |
 | `schema.sql` | Table definition |
 | `queries.sql` | All 9 business queries, grouped by objective |
-| `supermart.db` | Prebuilt SQLite database |
+| `orders.db` | Prebuilt SQLite database |

@@ -10,7 +10,7 @@ SELECT ROUND(SUM(sales),2) AS total_sales,
        ROUND(SUM(profit),2) AS total_profit,
        ROUND(100.0*SUM(profit)/SUM(sales),2) AS overall_margin_pct,
        COUNT(*) AS orders,
-       COUNT(DISTINCT "Customer Name") AS customers
+       COUNT(DISTINCT "customer_name") AS customers
 FROM orders;
 
 -- 1b. Category share of sales
@@ -19,7 +19,7 @@ SELECT category, ROUND(SUM(sales),2) AS sales, ROUND(SUM(profit),2) AS profit,
 FROM orders GROUP BY category ORDER BY sales DESC;
 
 -- 1c. Sales trend over time (monthly)
-SELECT strftime('%Y-%m', "Order Date") AS month, COUNT(*) AS orders,
+SELECT strftime('%Y-%m', "order_date") AS month, COUNT(*) AS orders,
        ROUND(SUM(sales),2) AS sales, ROUND(SUM(profit),2) AS profit
 FROM orders GROUP BY month ORDER BY month;
 
@@ -29,15 +29,15 @@ FROM orders GROUP BY region ORDER BY sales DESC;
 
 
 -- 2a. Top sub-categories by sales and profit
-SELECT "Sub Category", ROUND(SUM(sales),2) AS sales, ROUND(SUM(profit),2) AS profit,
+SELECT "sub_category", ROUND(SUM(sales),2) AS sales, ROUND(SUM(profit),2) AS profit,
        ROUND(100.0*SUM(profit)/SUM(sales),1) AS margin_pct
-FROM orders GROUP BY "Sub Category" ORDER BY sales DESC;
+FROM orders GROUP BY "sub_category" ORDER BY sales DESC;
 
 -- 2b. High sales but low profit (above-average sales, below-average margin)
 WITH agg AS (
-  SELECT "Sub Category", SUM(sales) AS s, SUM(profit) AS p
-  FROM orders GROUP BY "Sub Category")
-SELECT "Sub Category", ROUND(s,2) AS sales, ROUND(p,2) AS profit, ROUND(100.0*p/s,1) AS margin_pct
+  SELECT "sub_category", SUM(sales) AS s, SUM(profit) AS p
+  FROM orders GROUP BY "sub_category")
+SELECT "sub_category", ROUND(s,2) AS sales, ROUND(p,2) AS profit, ROUND(100.0*p/s,1) AS margin_pct
 FROM agg
 WHERE s > (SELECT AVG(s) FROM agg)
   AND 100.0*p/s < (SELECT 100.0*SUM(profit)/SUM(sales) FROM orders)
