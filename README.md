@@ -33,10 +33,10 @@ region, sales, discount, profit, state, profit_margin)`
 - **Soft Drinks, Cookies, Chocolates, Masalas, Cakes**: high sales but margin
   below the 25% average -> candidates for pricing/discount review.
 - **Discount does NOT erode margin here**: margin stays ~25% in every discount
-  band. Profit is a near-fixed % of sales in this dataset, so discounting is
-  not the margin lever management may assume - worth validating cost data.
+  band. Profit is at a near-fixed % of sales in this dataset; thus, discounting is
+  not the margin lever management may assume. It is worth validating the cost data.
 - **Kanyakumari is the top city** (707K sales) but with a below-average margin
-  (24.4%) - high volume, weak profitability.
+  (24.4%) - this means high volume, weak profitability.
 
 ## Files
 | File | Purpose |
